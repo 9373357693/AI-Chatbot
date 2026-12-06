@@ -13,12 +13,14 @@ st.title("🤖 My AI Chatbot")
 st.caption("Powered by Google Gemini")
 
 # Check API key
-api_key = os.getenv("GOOGLE_API_KEY")
+api_key = st.secrets.get(
+    "GOOGLE_API_KEY",
+    os.getenv("GOOGLE_API_KEY")
+)
 
 if not api_key:
-    st.error("Please add GOOGLE_API_KEY in your .env file")
+    st.error("Please add GOOGLE_API_KEY in Streamlit Secrets.")
     st.stop()
-
 # Gemini model
 llm = ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
