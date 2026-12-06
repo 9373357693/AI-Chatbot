@@ -1,10 +1,4 @@
-@'
+.streamlit/secrets.toml
 .env
 .env.*
 !.env.example
-
-env/
-.venv/
-__pycache__/
-*.pyc
-'@ | Set-Content .gitignore
